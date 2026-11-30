@@ -1,0 +1,48 @@
+{
+  "name": "Bike Helmet Detection",
+  "status": "active",
+  "stage": "raw-download",
+  "source": {
+    "repository": "shravya11/bike-helmet-dataset",
+    "url": "https://huggingface.co/datasets/shravya11/bike-helmet-dataset",
+    "roboflow_url": "https://universe.roboflow.com/vehicle-tracking-wxxxy/bike-helmet-detection-2vdjo-dki1r",
+    "license_metadata": "CC-BY-4.0",
+    "license_source_page": "Public Domain / Public License"
+  },
+  "format": "COCO detection, YOLO conversion deferred",
+  "original_splits": {
+    "train": {
+      "images": 1185,
+      "boxes": 3131
+    },
+    "val": {
+      "images": 127,
+      "boxes": 300
+    },
+    "test": {
+      "images": 64,
+      "boxes": 187
+    }
+  },
+  "total_images": 1376,
+  "total_boxes": 3618,
+  "class_boxes": {
+    "With Helmet": 2390,
+    "Without Helmet": 1228
+  },
+  "planned_yolo_mapping": {
+    "With Helmet": {
+      "id": 0,
+      "name": "helmet_head"
+    },
+    "Without Helmet": {
+      "id": 1,
+      "name": "head"
+    }
+  },
+  "integrity": {
+    "downloaded_images": 1376,
+    "pillow_errors": 0,
+    "download_failures": 0
+  }
+}

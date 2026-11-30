@@ -1,5 +1,9 @@
 # Safety Helmet Detection
 
+> **状态：备用数据，当前暂停使用。**
+>
+> 本数据集保留用于历史记录或后续补充实验，不参与当前骑车头盔检测的训练、验证和测试。
+
 用于识别工地与户外作业场景中头部、安全帽和人员的安全帽检测数据集。
 
 ## 数据概览
@@ -67,42 +71,11 @@ safety-helmet-detection/
 
 示例第一列 `1` 表示 `helmet`。所有坐标相对于图片宽高归一化到 `[0, 1]`，其中 `(x_center, y_center)` 是目标框中心点，`(width, height)` 是目标框宽高。
 
-## 训练
+## 使用状态
 
-安装依赖：
+当前暂停训练、验证和对比调用。本目录仅作为备用数据保留，`data.yaml` 和标签文件用于保存历史记录，不代表当前实验配置。
 
-```bash
-pip install ultralytics
-```
-
-从仓库根目录运行：
-
-```bash
-yolo detect train \
-  data=datasets/safety-helmet-detection/data.yaml \
-  model=yolo11n.pt \
-  imgsz=640 \
-  epochs=100 \
-  batch=16
-```
-
-验证模型：
-
-```bash
-yolo detect val \
-  model=runs/detect/train/weights/best.pt \
-  data=datasets/safety-helmet-detection/data.yaml
-```
-
-## 重建数据
-
-图片和标签已经保存在仓库中。若需要从 NDJSON 导出重新构建，请把原始 `safety-helmet-detection.ndjson` 放到仓库根目录，然后运行：
-
-```bash
-python scripts/download_safety_helmet_dataset.py
-```
-
-脚本支持断点续传，重复运行时会跳过已存在的非空图片。可用 `--workers` 调整并行下载数，用 `--output` 指定输出目录。
+恢复使用前应先更新 [datasets/README.md](../README.md) 中的数据集状态，并说明恢复原因和实验范围。
 
 ## 质量检查
 

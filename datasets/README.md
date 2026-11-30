@@ -1,12 +1,15 @@
 # 数据集目录
 
-本目录统一存放 YOLO 格式数据集。每个数据集使用独立子目录，并附带可移植的 `data.yaml`、统计信息和数据说明。
+本目录统一存放目标检测数据集。每个数据集使用独立子目录，并附带统计信息、数据说明和下载记录。
 
 ## 数据集索引
 
-| 数据集 | 任务 | 类别 | 训练集 | 验证集 | 大小 |
-| --- | --- | --- | ---: | ---: | ---: |
-| [Safety Helmet Detection](safety-helmet-detection/README.md) | 目标检测 | `head` / `helmet` / `person` | 4,000 | 1,000 | 240.36 MB |
+| 状态 | 数据集 | 原始格式 | 类别 | 训练集 | 验证集 | 测试集 | 大小 |
+| --- | --- | --- | --- | ---: | ---: | ---: | ---: |
+| 当前 | [Bike Helmet Detection](bike-helmet-detection/README.md) | COCO | `With Helmet` / `Without Helmet` | 1,185 | 127 | 64 | 41.84 MB |
+| 备用 | [Safety Helmet Detection](safety-helmet-detection/README.md) | YOLO | `head` / `helmet` / `person` | 4,000 | 1,000 | 0 | 240.36 MB |
+
+当前实验只使用 Bike Helmet Detection。Safety Helmet Detection 保留为备用数据，暂不参与训练、验证或对比实验。
 
 ## 目录规范
 
@@ -14,31 +17,31 @@
 datasets/
 └── <dataset-name>/
     ├── README.md
-    ├── data.yaml
     ├── dataset_info.json
     ├── images/
     │   ├── train/
-    │   └── val/
-    └── labels/
-        ├── train/
-        └── val/
+    │   ├── val/
+    │   └── test/
+    └── annotations/
+        ├── train.coco.json
+        ├── valid.coco.json
+        └── test.coco.json
 ```
 
 - `images/<split>` 保存原始图片。
-- `labels/<split>` 保存与图片同名的 YOLO `.txt` 标签。
-- `data.yaml` 定义训练集、验证集和类别，不写入机器相关的绝对路径。
+- `annotations/` 保存原始 COCO 标注，当前阶段不做格式转换。
 - `dataset_info.json` 保存来源、版本、划分、标注框和下载状态等结构化元数据。
 - `README.md` 记录数据来源、类别定义、统计结果、使用方法和已知限制。
 
 ## 标注约定
 
-每行表示一个目标，格式为：
+骑车头盔数据当前使用 COCO 标注：
 
 ```text
-<class_id> <x_center> <y_center> <width> <height>
+bbox = [x_min, y_min, width, height]
 ```
 
-坐标均相对于图片宽高归一化到 `[0, 1]`。没有目标的图片使用空标签文件。
+后续确定筛选和划分方案后，再统一转换为 YOLO 格式。
 
 ## 大文件
 

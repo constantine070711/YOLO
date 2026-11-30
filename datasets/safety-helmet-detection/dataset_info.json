@@ -1,4 +1,5 @@
 {
+  "status": "backup",
   "dataset": {
     "type": "dataset",
     "task": "detect",

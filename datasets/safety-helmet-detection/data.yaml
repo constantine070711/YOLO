@@ -1,3 +1,4 @@
+# STATUS: BACKUP - do not use for current experiments.
 train: images/train
 val: images/val
 names:

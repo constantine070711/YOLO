@@ -1,0 +1,25 @@
+{
+  "dataset": {
+    "type": "dataset",
+    "task": "detect",
+    "name": "Safety Helmet Detection",
+    "description": "Web photos of construction and utility workers, labeled to tell helmeted heads from bare heads, for hard-hat compliance monitoring. Many images are news and site photos with crowded scenes, small distant heads, and some night shots. Source: Andrew Maranhão, \"Safety Helmet Detection,\" Kaggle 2020; kaggle.com/datasets/andrewmvd/hard-hat-detection.",
+    "bytes": 250845921,
+    "url": "https://platform.ultralytics.com/ultralytics/datasets/safety-helmet-detection",
+    "class_names": {
+      "0": "head",
+      "1": "helmet",
+      "2": "person"
+    },
+    "version": "latest",
+    "created_at": "2026-08-28T07:28:51.997Z",
+    "updated_at": "2026-10-23T01:07:02.643Z"
+  },
+  "split_counts": {
+    "train": 4000,
+    "val": 1000
+  },
+  "image_count": 5000,
+  "box_count": 25502,
+  "failed_downloads": 0
+}

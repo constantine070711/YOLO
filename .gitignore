@@ -1,0 +1,10 @@
+tmp/
+__pycache__/
+*.py[cod]
+*.part
+.venv/
+.idea/
+.vscode/
+Thumbs.db
+.DS_Store
+/safety-helmet-detection.ndjson

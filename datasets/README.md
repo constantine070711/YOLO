@@ -29,7 +29,7 @@ datasets/
 ```
 
 - `images/<split>` 保存原始图片。
-- `annotations/` 保存原始 COCO 标注，当前阶段不做格式转换。
+- `annotations/` 保存上游原始 COCO 标注；实验使用的转换结果单独归档。
 - `dataset_info.json` 保存来源、版本、划分、标注框和下载状态等结构化元数据。
 - `README.md` 记录数据来源、类别定义、统计结果、使用方法和已知限制。
 
@@ -41,7 +41,7 @@ datasets/
 bbox = [x_min, y_min, width, height]
 ```
 
-后续确定筛选和划分方案后，再统一转换为 YOLO 格式。
+已归档实验的 YOLO 标注和场景划分见 [experiments/course-400](../experiments/course-400/README.md)。原始数据目录与实验划分分别维护。
 
 ## 大文件
 

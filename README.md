@@ -1,69 +1,140 @@
-# YOLO 骑车头盔检测项目
+<p align="center">
+  <img src="docs/assets/helmet-detection.png" alt="骑行头盔检测：400 张实验图片、913 个标注框、测试集 mAP50 为 72.38%" width="100%">
+</p>
 
-本仓库保存骑车头盔目标检测数据集、数据说明与下载脚本。
+<h1 align="center">骑行头盔检测</h1>
 
-## 数据集
+<p align="center">基于 YOLOv8n 的双类别目标检测实验<br>从公开数据整理、场景划分，到模型训练与检测误差分析</p>
 
-| 状态 | 数据集 | 原始格式 | 图片数 | 标注框数 | 当前用途 |
-| --- | --- | --- | ---: | ---: | --- |
-| 当前 | [Bike Helmet Detection](datasets/bike-helmet-detection/README.md) | COCO | 1,376 | 3,618 | 后续实验 |
-| 备用 | [Safety Helmet Detection](datasets/safety-helmet-detection/README.md) | YOLO | 5,000 | 25,502 | 暂停调用 |
+<p align="center">
+  <a href="#实验成果">实验成果</a> ·
+  <a href="experiments/course-400/">数据与指标</a> ·
+  <a href="#成果图表">成果图表</a> ·
+  <a href="#快速开始">快速开始</a>
+</p>
 
-当前只完成骑车头盔原始数据下载，暂未转换 YOLO 标签、重新划分或开始训练。完整索引与目录规范见 [datasets/README.md](datasets/README.md)。
+## 实验成果
 
-## 获取数据
+项目围绕骑行人员的头盔佩戴状态，完成了公开数据筛选、YOLO 标注整理、按场景划分、YOLOv8n 训练、验证测试和阈值误差统计。模型定位头部，并识别 `helmet_head`（戴头盔）与 `head`（未戴头盔）两类目标。
 
-仓库中的图片通过 Git LFS 管理。首次克隆后执行：
+| 实验数据 | 标注规模 | 数据划分 | 训练记录 |
+|:---:|:---:|:---:|:---:|
+| **400 张** | **913 个框** | **320 / 40 / 40** | **51 轮** |
+| 360 张公开图片 + 40 张背景图 | 戴头盔 597 · 未戴头盔 316 | 训练 / 验证 / 测试 | 最佳权重来自第 31 轮 |
+
+- **按场景组织样本**：公开图片子集覆盖 360 个不同场景组，每个场景保留一张图片，避免同场景的多个版本跨实验划分。
+- **保留实验记录**：提供每轮训练结果、验证与测试指标、分类别表现，以及 30 张验证样本的 TP / FP / FN 阈值对照。
+- **开放数据与工具**：发布公开图片子集的场景清单、实验划分和 YOLO 标注，提供数据整理、训练评估与阈值统计脚本。
+
+### 检测表现
+
+| 评价集 | Precision | Recall | mAP50 | mAP50–95 |
+|---|---:|---:|---:|---:|
+| 验证集 | 73.55% | 70.44% | 73.39% | 41.20% |
+| **测试集** | **75.48%** | **66.51%** | **72.38%** | **38.36%** |
+
+测试集中，戴头盔类别的 AP50 为 **88.57%**，未戴头盔类别为 **56.19%**。未戴头盔类别召回率约 **49.68%**，仍是需要改进的重点；这些结果对应当前小规模实验划分。
+
+以上指标来自已归档的 400 张实验记录。当前发布的是 360 张公开图片的划分与标注，未发布完整实验所用的 40 张背景图，因此仅用公开子集不能直接还原全部实验。下面的工具可用于开展新的公开子集实验。
+
+## 成果图表
+
+**训练过程** · 损失变化、Precision、Recall 与 mAP 曲线
+
+![YOLOv8n 训练与验证曲线](experiments/course-400/figures/training.png)
+
+**测试集 PR 曲线** · 两类目标的检测表现
+
+![测试集 Precision Recall 曲线](experiments/course-400/figures/test_pr_curve.png)
+
+<details>
+<summary><strong>查看测试集混淆矩阵与阈值统计</strong></summary>
+
+![测试集混淆矩阵](experiments/course-400/figures/test_confusion_matrix.png)
+
+混淆矩阵保留归档评价过程的绘图口径，不应将图中计数直接视作某一固定部署置信度下的指标。固定置信度对照见 [30 张验证样本的阈值汇总](experiments/course-400/threshold_summary.json)。
+
+</details>
+
+## 数据与结果入口
+
+| 内容 | 入口 | 用途 |
+|---|---|---|
+| 实验说明 | [400 张实验记录](experiments/course-400/README.md) | 了解实验范围、结果和发布内容 |
+| 数据划分 | [场景与划分 CSV](experiments/course-400/public_image_split.csv) | 按文件名匹配图片，查找实验分组 |
+| YOLO 标注 | [归一化标注 JSON](experiments/course-400/public_yolo_labels.json) | 复用公开图片子集的 913 个标注框 |
+| 训练记录 | [逐轮训练 CSV](experiments/course-400/training_results.csv) | 查看 51 轮训练与验证表现 |
+| 评价指标 | [整体与分类别指标 CSV](experiments/course-400/metrics.csv) | 比较验证集、测试集及不同类别 |
+| 阈值对照 | [TP / FP / FN 汇总](experiments/course-400/threshold_summary.json) | 比较置信度 0.25 与 0.50 的检测取舍 |
+
+## 快速开始
+
+### 获取公开数据
 
 ```bash
+git clone https://github.com/constantine070711/YOLO.git
+cd YOLO
 git lfs install
 git lfs pull
+python -m pip install -r requirements-experiment.txt
 ```
 
-如需重新下载骑车头盔原始数据：
+训练使用 PyTorch；请按设备选择合适的 CPU 或 CUDA 构建。首次训练时，Ultralytics 会按需下载 YOLOv8n 预训练权重。
+
+### 整理公开实验子集
 
 ```bash
-python scripts/download_bike_helmet_dataset.py
+python scripts/prepare_public_subset.py --output runs/public-360
 ```
 
-脚本默认只下载图片和原始 COCO 标注。后续需要生成 YOLO 标签时再显式使用 `--convert`。
+脚本按已公开的实验清单定位原始图片，复制图片、导出 YOLO 标签并生成 `data.yaml`，得到 **288 / 36 / 36** 的公开子集。它不读取 `photo/`，也不自动加入背景图片。
 
-## 目录结构
+### 训练与评估
+
+```bash
+python scripts/run_helmet_experiment.py train --data runs/public-360/data.yaml --device cpu
+python scripts/run_helmet_experiment.py evaluate --data runs/public-360/data.yaml --weights runs/helmet/train/weights/best.pt --split test
+python scripts/run_helmet_experiment.py predict --data runs/public-360/data.yaml --weights runs/helmet/train/weights/best.pt --split val
+```
+
+使用 NVIDIA GPU 时，将 `--device cpu` 改为 `--device 0`。训练轮数、输入尺寸、batch、随机种子和输出目录均可通过参数指定；运行脚本的 `--help` 查看选项。
+
+### 统计检测误差
+
+```bash
+python scripts/count_detections.py --labels runs/public-360/labels/val --predictions runs/helmet/predict_val/labels --missing-predictions empty
+```
+
+从已保存的预测结果中，按类别和一对一 IoU 匹配统计置信度 0.25、0.50 下的 TP / FP / FN。Ultralytics 不会为零检测图片保存 TXT，确认预测已完整运行后才使用 `--missing-predictions empty`。比较阈值时，导出预测的置信度应不高于待比较的最小阈值；统计方法见[代码说明](scripts/README.md)。
+
+<details>
+<summary><strong>原始数据集与下载方式</strong></summary>
+
+| 数据集 | 图片数 | 原始标注框 | 状态 |
+|---|---:|---:|---|
+| [Bike Helmet Detection](datasets/bike-helmet-detection/README.md) | 1,376 | 3,618 | 当前实验的公开图片来源 |
+| [Safety Helmet Detection](datasets/safety-helmet-detection/README.md) | 5,000 | 25,502 | 备用数据，未参与本次实验 |
+
+重新下载骑行数据：`python scripts/download_bike_helmet_dataset.py`。脚本默认保留原始图片和 COCO 标注，完整索引见 [datasets/README.md](datasets/README.md)。
+
+</details>
+
+## 项目结构
 
 ```text
-.
-├── datasets/
-│   ├── README.md
-│   ├── bike-helmet-detection/
-│   │   ├── README.md
-│   │   ├── dataset_info.json
-│   │   ├── images/
-│   │   │   ├── train/
-│   │   │   ├── val/
-│   │   │   └── test/
-│   │   └── annotations/
-│   │       ├── train.coco.json
-│   │       ├── valid.coco.json
-│   │       └── test.coco.json
-│   └── safety-helmet-detection/
-│       └── ...  # 备用数据，当前暂停使用
-└── scripts/
-    ├── download_bike_helmet_dataset.py
-    └── download_safety_helmet_dataset.py
+YOLO/
+├── datasets/                       # 原始图片、COCO 标注与来源说明
+├── experiments/course-400/         # 公开的实验数据、标注与结果
+│   ├── public_image_split.csv
+│   ├── public_yolo_labels.json
+│   ├── training_results.csv
+│   ├── metrics.csv
+│   └── figures/
+├── docs/assets/                    # 首页展示素材
+├── scripts/                        # 数据整理、训练评估与统计工具
+└── tests/                          # 数据导出和匹配逻辑检查
 ```
 
 ## 数据来源
 
-Bike Helmet Detection 来源于 Hugging Face 上的公开导出，原始项目由 Roboflow 用户发布。类别为 `With Helmet` 和 `Without Helmet`，后续计划映射为 `helmet_head` 和 `head`。来源与许可说明见具体的数据集说明。
-
-## 数据完整性
-
-- 当前数据集包含 1,376 张图片和 3,618 个原始 COCO 标注框
-- 原始划分为训练集 1,185 张、验证集 127 张、测试集 64 张
-- 所有图片均通过 Pillow 解码检查
-- 下载失败数：0
-
-## 当前状态
-
-- 骑车头盔数据：当前主数据，仅下载原始数据
-- 安全帽数据：保留为备用，当前实验不再调用
+公开骑行数据来自 [Hugging Face Bike Helmet Dataset](https://huggingface.co/datasets/shravya11/bike-helmet-dataset) 与其上游 [Roboflow 项目](https://universe.roboflow.com/vehicle-tracking-wxxxy/bike-helmet-detection-2vdjo-dki1r)，原始整理者为 Syed Salman Reza。来源署名与不同平台的许可标记见[数据集说明](datasets/bike-helmet-detection/README.md#数据来源)。

@@ -13,6 +13,10 @@
   <a href="#快速开始">快速开始</a>
 </p>
 
+<p align="center">
+  <a href="https://github.com/constantine070711/YOLO/actions/workflows/checks.yml"><img src="https://github.com/constantine070711/YOLO/actions/workflows/checks.yml/badge.svg" alt="Windows 与 Linux 自动测试状态"></a>
+</p>
+
 ## 实验成果
 
 项目围绕骑行人员的头盔佩戴状态，完成了公开数据筛选、YOLO 标注整理、按场景划分、YOLOv8n 训练、验证测试和阈值误差统计。模型定位头部，并识别 `helmet_head`（戴头盔）与 `head`（未戴头盔）两类目标。
@@ -80,6 +84,8 @@ python -m pip install -r requirements-experiment.txt
 ```
 
 训练使用 PyTorch；请按设备选择合适的 CPU 或 CUDA 构建。首次训练时，Ultralytics 会按需下载 YOLOv8n 预训练权重。
+
+换电脑、安装虚拟环境、只下载当前数据集及排查 LFS 问题，见[重新获取和运行项目](docs/reproducibility.md)。
 
 ### 整理公开实验子集
 

@@ -33,3 +33,5 @@ python -m unittest discover -s tests -v
 ```
 
 检查覆盖类别混淆、重复预测、空标签、无效标签、源文件缺失和输出目录保护，并验证公开子集的导出计数。
+
+此外，测试会核对公开图片的上游索引、场景划分与标注数量、训练轮次与摘要、CSV 与 JSON 评价指标的一致性。这些检查不需要 GPU 或 Git LFS 图片；GitHub Actions 自动在 Windows 和 Linux 上执行。环境和运行范围说明见[复现文档](../docs/reproducibility.md)。

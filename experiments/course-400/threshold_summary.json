@@ -1,0 +1,71 @@
+{
+  "source": "Saved val_conf025 predictions; confidence-filtered at 0.50 using the same NMS output. Class-aware one-to-one IoU=0.5 recomputation.",
+  "summary": [
+    {
+      "confidence": 0.25,
+      "class": "all",
+      "gt": 58,
+      "tp": 44,
+      "fp": 16,
+      "fn": 14,
+      "precision": 0.7333333333333333,
+      "recall": 0.7586206896551724,
+      "f1": 0.7457627118644068
+    },
+    {
+      "confidence": 0.25,
+      "class": "helmet_head",
+      "gt": 35,
+      "tp": 32,
+      "fp": 13,
+      "fn": 3,
+      "precision": 0.7111111111111111,
+      "recall": 0.9142857142857143,
+      "f1": 0.8
+    },
+    {
+      "confidence": 0.25,
+      "class": "head",
+      "gt": 23,
+      "tp": 12,
+      "fp": 3,
+      "fn": 11,
+      "precision": 0.8,
+      "recall": 0.5217391304347826,
+      "f1": 0.631578947368421
+    },
+    {
+      "confidence": 0.5,
+      "class": "all",
+      "gt": 58,
+      "tp": 36,
+      "fp": 9,
+      "fn": 22,
+      "precision": 0.8,
+      "recall": 0.6206896551724138,
+      "f1": 0.6990291262135923
+    },
+    {
+      "confidence": 0.5,
+      "class": "helmet_head",
+      "gt": 35,
+      "tp": 30,
+      "fp": 9,
+      "fn": 5,
+      "precision": 0.7692307692307693,
+      "recall": 0.8571428571428571,
+      "f1": 0.8108108108108109
+    },
+    {
+      "confidence": 0.5,
+      "class": "head",
+      "gt": 23,
+      "tp": 6,
+      "fp": 0,
+      "fn": 17,
+      "precision": 1.0,
+      "recall": 0.2608695652173913,
+      "f1": 0.41379310344827586
+    }
+  ]
+}

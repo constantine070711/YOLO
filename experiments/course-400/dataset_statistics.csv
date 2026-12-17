@@ -1,0 +1,13 @@
+﻿stage,split,images,unique_scenes,boxes,helmet_head_boxes,head_boxes,images_with_helmet_head,images_with_head,no_target_images
+before,train,1185,443,3131,2081,1050,887,456,0
+before,val,127,127,300,185,115,89,53,0
+before,test,64,64,187,124,63,48,25,0
+before,total,1376,634,3618,2390,1228,1024,534,0
+after,train,288,288,721,480,241,214,109,0
+after,val,36,36,90,51,39,25,16,0
+after,test,36,36,102,66,36,27,15,0
+after,total,360,360,913,597,316,266,140,0
+after_400,train,320,320,721,480,241,214,109,32
+after_400,val,40,40,90,51,39,25,16,4
+after_400,test,40,40,102,66,36,27,15,4
+after_400,total,400,400,913,597,316,266,140,40

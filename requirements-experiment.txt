@@ -1,0 +1,4 @@
+# Install the appropriate CPU/CUDA build of PyTorch for your machine.
+ultralytics>=8.4,<9
+Pillow>=10
+PyYAML>=6
